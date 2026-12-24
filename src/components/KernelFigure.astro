@@ -1,0 +1,16 @@
+---
+const { n } = Astro.props;
+const rows = [['Quantum SVM', 1], ['Gaussian process', 0.9], ['Random forest', 0.8], ['MLP', 0.7], ['RBF SVM', 0.7]];
+---
+<sup class="ref">{n}</sup><span class="sidenote figure" role="note">
+  <svg viewBox="0 0 300 140" role="img" aria-label={rows.map(([k, v]) => `${k} ${v.toFixed(2)}`).join(', ')} font-size="15">
+    {rows.map(([name, value], i) => (
+      <Fragment>
+        <text x="0" y={20 + i * 28} fill="var(--ink)">{name}</text>
+        <rect x="115" y={10 + i * 28} width={value * 145} height="10" fill={i ? 'var(--faint)' : 'var(--accent)'} />
+        <text x={121 + value * 145} y={20 + i * 28} fill="var(--ink)">{value.toFixed(2)}</text>
+      </Fragment>
+    ))}
+  </svg>
+  <b>{n} </b>Accuracy on a small engineered binary task.
+</span>

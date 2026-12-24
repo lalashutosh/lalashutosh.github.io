@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { getProjects } from '../../content';
+
+const all = await getProjects();
+---
+<Base title="Projects">
+  <h1>Projects</h1>
+  <h2>Research</h2>
+  <ProjectList items={all.filter((p) => p.data.kind === 'research')} />
+  <h2>Machine learning and data science</h2>
+  <ProjectList items={all.filter((p) => p.data.kind === 'project')} />
+</Base>

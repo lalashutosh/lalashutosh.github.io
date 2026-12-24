@@ -1,0 +1,11 @@
+---
+const { items } = Astro.props;
+---
+<ul class="entries">
+  {items.map(({ id, data }) => (
+    <li>
+      <a href={`/projects/${id}/`}>{data.title}</a>
+      <span class="meta">{[data.summary, data.date].filter(Boolean).join(' · ')}</span>
+    </li>
+  ))}
+</ul>
