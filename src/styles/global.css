@@ -1,20 +1,20 @@
 :root {
   color-scheme: dark;
-  --bg: #211b19;
+  --bg: #342c27;
   --ink: #e7ddda;
   --accent: #d69671;
-  --muted: #ab9d97;
-  --faint: #7f706b;
-  --line: #43352f;
+  --muted: #b9aba4;
+  --faint: #93837c;
+  --line: #574a42;
   --gold: #e3b84f;
-  --name-size: 1.15rem;
+  --name-size: 2.05rem;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #faf7f0;
+  --bg: #f9faf2;
   --ink: #2a2220;
-  --accent: #9a4f2a;
+  --accent: #a7572f;
   --muted: color-mix(in srgb, var(--ink) 72%, var(--bg));
   --faint: color-mix(in srgb, var(--ink) 45%, var(--bg));
   --line: color-mix(in srgb, var(--ink) 16%, var(--bg));
