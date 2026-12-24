@@ -1,0 +1,14 @@
+---
+const awards = [
+  ['3rd place, main prize', 'Junction 2026, with 2,000+ builders'],
+  ['3rd place', 'Hanken Quantum x Finance Hackathon 2026'],
+  ['Category A Scholarship', 'Aalto University, full tuition'],
+  ['Professor E. J. Nyström Scholarship', 'Academic merit'],
+];
+---
+<aside class="sidenote accolades" aria-labelledby="accolades">
+  <h2 id="accolades">Accolades</h2>
+  <ul>
+    {awards.map(([title, detail]) => <li><strong>{title}</strong>{detail}</li>)}
+  </ul>
+</aside>

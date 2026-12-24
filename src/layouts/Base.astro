@@ -15,7 +15,13 @@ const nav = [['/writing/', 'writing'], ['/projects/', 'projects'], ['/cv/', 'cv'
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title ? `${title} · Ashutosh Lal` : 'Ashutosh Lal'}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#211b19" />
+    <script is:inline>
+      // Set the theme before the page is drawn: a saved choice first, then the system setting.
+      let saved;
+      try { saved = localStorage.getItem('theme'); } catch {}
+      document.documentElement.dataset.theme =
+        saved ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
@@ -25,6 +31,7 @@ const nav = [['/writing/', 'writing'], ['/projects/', 'projects'], ['/cv/', 'cv'
         {nav.map(([href, label]) => (
           <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
         ))}
+        <button type="button" id="theme" aria-label="Switch between light and dark">light / dark</button>
       </header>
       <main>
         <slot />
@@ -35,5 +42,12 @@ const nav = [['/writing/', 'writing'], ['/projects/', 'projects'], ['/cv/', 'cv'
         <a href="mailto:ashutosh.lal@aalto.fi">ashutosh.lal@aalto.fi</a>
       </footer>
     </div>
+    <script is:inline>
+      document.getElementById('theme').addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch {}
+      });
+    </script>
   </body>
 </html>

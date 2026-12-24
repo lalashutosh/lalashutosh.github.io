@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Note from '../components/Note.astro';
-import KernelFigure from '../components/KernelFigure.astro';
+import Accolades from '../components/Accolades.astro';
 import ProjectList from '../components/ProjectList.astro';
 import { getProjects, getPosts, formatDate } from '../content';
 
@@ -11,9 +11,10 @@ const posts = (await getPosts()).slice(0, 3);
 <Base>
   <h1>Building AI systems that can be verified.</h1>
   <p>I am an MSc student in Engineering Physics at Aalto University, with a BSc in Quantum Technology. I work on retrieval pipelines, agentic workflows and quantum algorithms.<Note n="1">Currently AI Lead at LumiSoft, Member of Technical Staff at AiBEN, and R&amp;D Lead at AaltoAI.</Note></p>
+  <Accolades />
 
   <h2>Research</h2>
-  <p>My <a href="/projects/quantum-kernels/">bachelor's thesis</a> benchmarked a quantum-kernel SVM against classical models and measured how calibration errors in a simulated IBM processor degrade it.<KernelFigure n="2" /></p>
+  <p>My <a href="/projects/quantum-kernels/">bachelor's thesis</a> benchmarked a quantum-kernel SVM against classical models and measured how calibration errors in a simulated IBM processor degrade it.</p>
   <p>More recently I <a href="/projects/neural-quantum-states/">reproduced a NetKet benchmark</a> in which neural networks approximate quantum many-body ground states.</p>
 
   <h2>Projects</h2>
