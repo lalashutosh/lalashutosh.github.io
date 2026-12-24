@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+
+const experience = [
+  ['AI Lead, LumiSoft Oy', 'Apr 2026 – present', [
+    "Lead end-to-end development of the company's RAG pipeline: ingestion, storage, retrieval and generation.",
+    'Defined the client-specific delivery model, in which AI tools are tailored to each customer.',
+  ]],
+  ['Member of Technical Staff, AiBEN', 'Jun 2026 – present', [
+    'Designed governed, traceable agentic AI architecture for critical enterprise workflows.',
+  ]],
+  ['R&D Lead and Board Member, AaltoAI', 'Aug 2026 – present', [
+    "Lead the R&D projects programme at Finland's largest AI student community.",
+  ]],
+];
+const skills = [
+  ['ML and data', 'Python, PyTorch, TensorFlow, scikit-learn, pandas, NumPy, SciPy, JAX, Hugging Face (Transformers, PEFT)'],
+  ['Methods', 'classification, clustering, PCA, feature engineering, CNNs, LoRA fine-tuning, RAG, benchmarking, Monte Carlo'],
+  ['Engineering', 'Git, Linux, pytest, CI/CD, FastAPI, Slurm and GPU clusters (LUMI, CSC), C++'],
+];
+---
+<Base title="CV">
+  <h1>Curriculum vitae</h1>
+  <p><a href="/Ashutosh_Lal_CV.pdf">Download as PDF</a></p>
+  <p>AI engineer and MSc Engineering Physics student at Aalto University with a background in Quantum Technology. Experienced in building production AI systems, agentic workflows, RAG pipelines, scientific computing and quantum algorithms. Combines practical AI engineering with a research-oriented approach to problem-solving, emphasising reliability, verifiability and rigorous evaluation.</p>
+
+  <h2>Experience</h2>
+  {experience.map(([role, dates, points]) => (
+    <Fragment>
+      <h3>{role}</h3>
+      <p class="meta">{dates}</p>
+      <ul>{points.map((point) => <li>{point}</li>)}</ul>
+    </Fragment>
+  ))}
+
+  <h2>Education</h2>
+  <h3>MSc Engineering Physics, Aalto University</h3>
+  <p class="meta">Aug 2026 – present</p>
+  <h3>BSc Quantum Technology (minor: Computer Science), Aalto University</h3>
+  <p class="meta">Aug 2023 – Aug 2026</p>
+  <p>Relevant courses: Machine Learning, Deep Learning, Machine Learning from and for Quantum Science, Software Engineering.</p>
+
+  <h2>Research and projects</h2>
+  <p>Described on the <a href="/projects/">projects page</a>.</p>
+
+  <h2>Skills</h2>
+  {skills.map(([group, list]) => <p><strong>{group}:</strong> {list}</p>)}
+
+  <h2>Awards</h2>
+  <ul>
+    <li>3rd place, main prize, Junction 2026 (2,000+ builders)</li>
+    <li>3rd place, Hanken Quantum x Finance Hackathon 2026</li>
+    <li>Aalto Category A Scholarship (full tuition)</li>
+    <li>Professor E. J. Nyström Scholarship (academic merit)</li>
+  </ul>
+</Base>

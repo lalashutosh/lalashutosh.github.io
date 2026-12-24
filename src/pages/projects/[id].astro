@@ -1,0 +1,20 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import KernelFigure from '../../components/KernelFigure.astro';
+import { getProjects } from '../../content';
+
+export async function getStaticPaths() {
+  return (await getProjects()).map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, summary, date, context, figure } = project.data;
+const { Content } = await render(project);
+---
+<Base title={title} description={summary}>
+  <h1>{title}</h1>
+  <p class="meta under-title">{[summary, date].filter(Boolean).join(' · ')}</p>
+  {context && <p class="meta">{context}{figure === 'kernels' && <KernelFigure n="1" />}</p>}
+  <Content />
+</Base>

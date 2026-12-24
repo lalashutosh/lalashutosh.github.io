@@ -1,0 +1,39 @@
+---
+import '@fontsource/eb-garamond/400.css';
+import '@fontsource/eb-garamond/400-italic.css';
+import '@fontsource/eb-garamond/600.css';
+import '../styles/global.css';
+
+const { title, description = 'Ashutosh Lal, AI and quantum engineer at Aalto University.' } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [['/writing/', 'writing'], ['/projects/', 'projects'], ['/cv/', 'cv']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · Ashutosh Lal` : 'Ashutosh Lal'}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#211b19" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <a class="name" href="/" aria-current={path === '/' ? 'page' : undefined}>Ashutosh Lal</a>
+        {nav.map(([href, label]) => (
+          <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
+        ))}
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer>
+        <span>Espoo, Finland</span>
+        <a href="https://github.com/lalashutosh">GitHub</a>
+        <a href="mailto:ashutosh.lal@aalto.fi">ashutosh.lal@aalto.fi</a>
+      </footer>
+    </div>
+  </body>
+</html>
